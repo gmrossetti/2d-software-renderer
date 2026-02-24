@@ -34,15 +34,18 @@ void setGradient(std::vector<std::vector<sf::Color>> &grid)
     }
 }
 
-int main() {
-    sf::RenderWindow window(sf::VideoMode(WIDTH, HEIGHT), "Color Grid");
-    window.setFramerateLimit(60);
+// Fades out the color of the grid decrementing alpha channel
+void fadeOut(std::vector<std::vector<sf::Color>> &grid)
+{
+    for (int y = 0; y < GRID_H; y++) {
+        for (int x = 1; x < GRID_W; x++) {
+            grid[y][x].a--;
+        }
+    }
+}
 
-    // Create a grid of colors
-    std::vector<std::vector<sf::Color>> grid(GRID_H, std::vector<sf::Color>(GRID_W));
-
-    setGradient(grid);
-
+void drawGrid(sf::RenderWindow &window, std::vector<std::vector<sf::Color>> &grid) 
+{
     sf::Image image = gridToImage(grid);
 
     sf::Texture texture;
@@ -56,6 +59,25 @@ int main() {
         (float)HEIGHT / GRID_H
     );
 
+    window.clear();
+    window.draw(sprite);
+    window.display();
+}
+
+int main() {
+    sf::RenderWindow window(sf::VideoMode(WIDTH, HEIGHT), "Color Grid");
+    window.setFramerateLimit(60);
+
+    // Create a grid of colors
+    std::vector<std::vector<sf::Color>> grid(GRID_H, std::vector<sf::Color>(GRID_W));
+
+    setGradient(grid);
+    drawGrid(window, grid);
+
+    sf::Clock clock;
+    float timeSinceLastUpdate = 0.f;
+    const float updateInterval = 1.0f;
+
     // Main loop
     while (window.isOpen())
     {
@@ -67,9 +89,15 @@ int main() {
             if (event.type == sf::Event::Closed) window.close();
         }
 
-        window.clear();
-        window.draw(sprite);
-        window.display();
+        float dt = clock.restart().asSeconds();
+        timeSinceLastUpdate += dt;
+
+        if (timeSinceLastUpdate >= updateInterval)
+        {
+            fadeOut(grid);
+        }
+
+        drawGrid(window, grid);
     }
 
     return 0;
