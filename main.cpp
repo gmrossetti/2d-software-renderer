@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include "lib/DisplayApi.h"
 
 const int WIDTH = 400;
 const int HEIGHT = 400;
@@ -65,6 +66,12 @@ void drawGrid(sf::RenderWindow &window, std::vector<std::vector<sf::Color>> &gri
 }
 
 int main() {
+
+    DisplayApi displayApi = DisplayApi();
+
+    int sum = displayApi.sum(1,1);
+
+
     sf::RenderWindow window(sf::VideoMode(WIDTH, HEIGHT), "Color Grid");
     // window.setFramerateLimit(60);
 
