@@ -66,7 +66,7 @@ void drawGrid(sf::RenderWindow &window, std::vector<std::vector<sf::Color>> &gri
 
 int main() {
     sf::RenderWindow window(sf::VideoMode(WIDTH, HEIGHT), "Color Grid");
-    window.setFramerateLimit(60);
+    // window.setFramerateLimit(60);
 
     // Create a grid of colors
     std::vector<std::vector<sf::Color>> grid(GRID_H, std::vector<sf::Color>(GRID_W));
@@ -75,8 +75,7 @@ int main() {
     drawGrid(window, grid);
 
     sf::Clock clock;
-    float timeSinceLastUpdate = 0.f;
-    const float updateInterval = 1.0f;
+    const float updateInterval = 0.01f;
 
     // Main loop
     while (window.isOpen())
@@ -89,12 +88,12 @@ int main() {
             if (event.type == sf::Event::Closed) window.close();
         }
 
-        float dt = clock.restart().asSeconds();
-        timeSinceLastUpdate += dt;
+        float dt = clock.getElapsedTime().asSeconds();
 
-        if (timeSinceLastUpdate >= updateInterval)
+        if (dt >= updateInterval)
         {
             fadeOut(grid);
+            clock.restart();
         }
 
         drawGrid(window, grid);
