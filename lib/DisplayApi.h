@@ -1,7 +1,19 @@
 #pragma once
 
+#include <SFML/Graphics.hpp>
+
 class DisplayApi 
 {
+private:
 public:
-    int sum(int, int);
+    static const int WIDTH = 400;
+    static const int HEIGHT = 400;
+    static const int GRID_W = 50;
+    static const int GRID_H = 50;
+
+    inline static sf::VideoMode videoMode{WIDTH, HEIGHT};
+    inline static sf::RenderWindow window{videoMode, "Color Grid"};
+    
+    void drawGrid(std::vector<std::vector<sf::Color>>);
+    sf::Image gridToImage(std::vector<std::vector<sf::Color>>);
 };
