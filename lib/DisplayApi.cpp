@@ -1,19 +1,26 @@
 #include "DisplayApi.h"
 
+DisplayApi::DisplayApi()
+{
+    DisplayApi::texture = sf::Texture();
+    texture.create(GRID_W, GRID_H);
+
+    DisplayApi::sprite = sf::Sprite(texture);
+
+    DisplayApi::sprite.setTexture(DisplayApi::texture);
+    
+    // Scale up pixels
+    DisplayApi::sprite.setScale(
+        (float)WIDTH / GRID_W,
+        (float)HEIGHT / GRID_H
+    );
+}
+
 void DisplayApi::drawGrid(std::vector<sf::Color> &grid)
 {
     sf::Image image = gridToImage(grid);
 
-    sf::Texture texture;
-    texture.loadFromImage(image);
-
-    sf::Sprite sprite(texture);
-
-    // Scale up pixels
-    sprite.setScale(
-        (float)WIDTH / GRID_W,
-        (float)HEIGHT / GRID_H
-    );
+    texture.update(image);
 
     window.clear();
     window.draw(sprite);
