@@ -26,7 +26,6 @@ void fadeOut(std::vector<std::vector<sf::Color>> &grid)
 }
 
 int main() {
-
     DisplayApi displayApi = DisplayApi();
 
     // Create a grid of colors
@@ -36,8 +35,8 @@ int main() {
 
     displayApi.drawGrid(grid);
 
-    sf::Clock clock;
-    const float updateInterval = 0.01f;
+    // sf::Clock clock;
+    // const float updateInterval = 0.001f;
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -50,13 +49,13 @@ int main() {
             if (event.type == sf::Event::Closed) displayApi.window.close();
         }
 
-        float dt = clock.getElapsedTime().asSeconds();
+        // float dt = clock.getElapsedTime().asSeconds();
 
-        if (dt >= updateInterval)
-        {
+        // if (dt >= updateInterval)
+        // {
             fadeOut(grid);
-            clock.restart();
-        }
+            // clock.restart();
+        // }
 
         displayApi.drawGrid(grid);
     }

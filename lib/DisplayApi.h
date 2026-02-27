@@ -6,8 +6,8 @@ class DisplayApi
 {
 private:
 public:
-    static const int WIDTH = 400;
-    static const int HEIGHT = 400;
+    static const int WIDTH = 800;
+    static const int HEIGHT = 800;
     static const int GRID_W = 50;
     static const int GRID_H = 50;
 
