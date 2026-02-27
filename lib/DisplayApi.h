@@ -14,6 +14,6 @@ public:
     inline static sf::VideoMode videoMode{WIDTH, HEIGHT};
     inline static sf::RenderWindow window{videoMode, "Color Grid"};
     
-    void drawGrid(std::vector<std::vector<sf::Color>>);
-    sf::Image gridToImage(std::vector<std::vector<sf::Color>>);
+    void drawGrid(std::vector<sf::Color>);
+    sf::Image gridToImage(std::vector<sf::Color>);
 };

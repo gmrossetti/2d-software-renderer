@@ -1,6 +1,6 @@
 #include "DisplayApi.h"
 
-void DisplayApi::drawGrid(std::vector<std::vector<sf::Color>> grid)
+void DisplayApi::drawGrid(std::vector<sf::Color> grid)
 {
     sf::Image image = gridToImage(grid);
 
@@ -21,15 +21,18 @@ void DisplayApi::drawGrid(std::vector<std::vector<sf::Color>> grid)
 }
 
 // converts a grid of vectors in an sf::Image
-sf::Image DisplayApi::gridToImage(std::vector<std::vector<sf::Color>> grid)
+sf::Image DisplayApi::gridToImage(std::vector<sf::Color> grid)
 {
     // Texture to draw pixels
     sf::Image image;
     image.create(GRID_W, GRID_H);
 
-    for (int y = 0; y < GRID_H; y++)
-        for (int x = 0; x < GRID_W; x++)
-            image.setPixel(x, y, grid[y][x]);
+    for (int i = 0; i < DisplayApi::GRID_H * DisplayApi::GRID_W; i++) {
+        int x = i % DisplayApi::GRID_W;
+        int y = i / DisplayApi::GRID_W;
+
+        image.setPixel(x, y, grid[i]);
+    }
 
     return image;
 }
