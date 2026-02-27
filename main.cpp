@@ -1,4 +1,6 @@
 #include <vector>
+#include <iostream>
+#include <numeric>
 #include "lib/DisplayApi.h"
 
 // Sets the grid cells to compose a color gradient
@@ -35,8 +37,10 @@ int main() {
 
     displayApi.drawGrid(grid);
 
-    // sf::Clock clock;
+    sf::Clock clock;
     // const float updateInterval = 0.001f;
+
+    std::vector<float> dtSamples = std::vector<float>();
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -49,7 +53,8 @@ int main() {
             if (event.type == sf::Event::Closed) displayApi.window.close();
         }
 
-        // float dt = clock.getElapsedTime().asSeconds();
+        float dt = clock.restart().asMilliseconds();
+        dtSamples.push_back(dt);
 
         // if (dt >= updateInterval)
         // {
@@ -59,6 +64,11 @@ int main() {
 
         displayApi.drawGrid(grid);
     }
+
+    float average = accumulate(dtSamples.begin(), dtSamples.end(), 0.0f) / dtSamples.size();
+
+    std::cout << "Average dt: " << average << " ms" << std::endl;
+    std::cout << "Number of samples: " << dtSamples.size() << std::endl;
 
     return 0;
 }
