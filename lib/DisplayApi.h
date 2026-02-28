@@ -6,10 +6,10 @@ class DisplayApi
 {
 private:
 public:
-    static const int WIDTH = 2000;
-    static const int HEIGHT = 2000;
-    static const int GRID_W = 50;
-    static const int GRID_H = 50;
+    static const int WIDTH = 800;
+    static const int HEIGHT = 800;
+    static const int GRID_W = 100;
+    static const int GRID_H = 100;
 
     inline static sf::VideoMode videoMode{WIDTH, HEIGHT};
     inline static sf::RenderWindow window{videoMode, "Color Grid"};
