@@ -2,6 +2,8 @@
 #include <iostream>
 #include <numeric>
 #include "lib/DisplayApi.h"
+#include "lib/Scene.h"
+#include "lib/Renderable.h"
 
 // Sets the grid cells to compose a color gradient
 void setGradient(std::vector<sf::Color> &grid)
@@ -28,6 +30,14 @@ void fadeOut(std::vector<sf::Color> &grid)
 
 int main() {
     DisplayApi displayApi = DisplayApi();
+
+    Scene scene = Scene();
+
+    scene.renderables.push_back(
+        
+    )
+
+    Renderable renderable = new Renderable();
 
     // Create a grid of colors
     // std::vector<std::vector<sf::Color>> grid(DisplayApi::GRID_H, std::vector<sf::Color>(DisplayApi::GRID_W));
