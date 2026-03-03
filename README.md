@@ -8,7 +8,7 @@ This project uses SFML, a simple, fast, cross-platform and object-oriented multi
 ## Using bash script:
 - ```./build.sh```
 ## Manually:
-- ```g++ main.cpp ./lib/*.cpp -o app -lsfml-graphics -lsfml-window -lsfml-system```
+- ```g++ $(find ./src -name '*.cpp') -o ./bin/app -lsfml-graphics -lsfml-window -lsfml-system```
 
 # Executing (Ubuntu):
 - ```./bin/app```
