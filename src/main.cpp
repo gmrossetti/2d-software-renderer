@@ -3,7 +3,6 @@
 #include <numeric>
 #include "lib/DisplayApi.h"
 #include "lib/Scene.h"
-#include "lib/Renderable.h"
 
 // Sets the grid cells to compose a color gradient
 void setGradient(std::vector<sf::Color> &grid)
@@ -28,30 +27,32 @@ void fadeOut(std::vector<sf::Color> &grid)
     }
 }
 
+void updateGridFromScene(std::vector<sf::Color> &grid, Scene &scene)
+{
+    int factor = 1;
+
+    for (Vertex vertex : scene.vertices)
+    {
+        grid.at(vertex.x * vertex.y * (factor^2)) = sf::Color::White;
+    }
+}
+
+void updateScene(Scene &scene)
+{
+    auto v1 = &scene.vertices.front();
+
+    v1->x += 1; 
+    v1->y += 1; 
+}
+
 int main() {
     DisplayApi displayApi = DisplayApi();
 
     Scene scene = Scene();
 
-    scene.renderables.push_back(
-        
-    )
-
-    Renderable renderable = new Renderable();
-
-    // Create a grid of colors
-    // std::vector<std::vector<sf::Color>> grid(DisplayApi::GRID_H, std::vector<sf::Color>(DisplayApi::GRID_W));
+    scene.init();
 
     std::vector<sf::Color> grid(DisplayApi::GRID_W * DisplayApi::GRID_H);
-
-    setGradient(grid);
-
-    displayApi.drawGrid(grid);
-
-    sf::Clock clock;
-    // const float updateInterval = 0.001f;
-
-    std::vector<float> dtSamples = std::vector<float>();
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -64,22 +65,12 @@ int main() {
             if (event.type == sf::Event::Closed) displayApi.window.close();
         }
 
-        float dt = clock.restart().asMilliseconds();
-        dtSamples.push_back(dt);
+        updateScene(scene);
 
-        // if (dt >= updateInterval)
-        // {
-            fadeOut(grid);
-            // clock.restart();
-        // }
+        updateGridFromScene(grid, scene);
 
         displayApi.drawGrid(grid);
     }
-
-    float average = accumulate(dtSamples.begin(), dtSamples.end(), 0.0f) / dtSamples.size();
-
-    std::cout << "Average dt: " << average << " ms" << std::endl;
-    std::cout << "Number of samples: " << dtSamples.size() << std::endl;
 
     return 0;
 }
