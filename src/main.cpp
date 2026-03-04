@@ -4,6 +4,7 @@
 #include "lib/DisplayApi.h"
 #include "lib/Scene.h"
 
+/*
 // Sets the grid cells to compose a color gradient
 void setGradient(std::vector<sf::Color> &grid)
 {
@@ -26,9 +27,11 @@ void fadeOut(std::vector<sf::Color> &grid)
         grid[i].a--;
     }
 }
+*/
 
 void updateGridFromScene(std::vector<sf::Color> &grid, Scene &scene)
 {
+    grid = std::vector<sf::Color>(DisplayApi::GRID_W * DisplayApi::GRID_H); // reset grid. TODO: optimize
     int factor = 1;
 
     for (Vertex vertex : scene.vertices)
