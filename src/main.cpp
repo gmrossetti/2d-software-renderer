@@ -30,17 +30,6 @@ void fadeOut(std::vector<sf::Color> &grid)
 }
 */
 
-// void updateGridFromScene(std::vector<sf::Color> &grid, Scene &scene)
-// {
-//     grid = std::vector<sf::Color>(DisplayApi::GRID_W * DisplayApi::GRID_H); // reset grid. TODO: optimize
-//     int factor = 1;
-
-//     for (Vertex vertex : scene.vertices)
-//     {
-//         grid.at(vertex.x * vertex.y * (factor^2)) = sf::Color::White;
-//     }
-// }
-
 void updateScene(Scene &scene)
 {
     auto v1 = &scene.vertices.front();
@@ -56,9 +45,7 @@ int main() {
 
     scene.init();
 
-    // std::vector<sf::Color> grid(DisplayApi::GRID_W * DisplayApi::GRID_H);
-
-    PixelGrid pixelGrid(800, 800, 100, 100);
+    // PixelGrid pixelGrid(100, 100, 100, 100);
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -73,9 +60,31 @@ int main() {
 
         updateScene(scene);
 
-        pixelGrid.updateFromScene(scene);
+        // pixelGrid.updateFromScene(scene);
 
-        // updateGridFromScene(grid, scene);
+        // pixelGrid.at(0, 0) = sf::Color::Red;
+        // pixelGrid.at(0, 1) = sf::Color::Blue;
+        // pixelGrid.at(0, 2) = sf::Color::Green;
+        // pixelGrid.at(1, 0) = sf::Color::Red;
+        // pixelGrid.at(2, 0) = sf::Color::Blue;
+        // pixelGrid.at(3, 0) = sf::Color::Green;
+        // pixelGrid.at(10, 10) = sf::Color::White;
+        // pixelGrid.at(11, 10) = sf::Color::White;
+        // pixelGrid.at(12, 10) = sf::Color::White;
+        // pixelGrid.at(13, 10) = sf::Color::White;
+        // pixelGrid.at(20, 20) = sf::Color::White;
+        
+        pixelGrid.at(0, 0) = sf::Color::White;
+        pixelGrid.at(10, 10) = sf::Color::White;
+        pixelGrid.at(20, 20) = sf::Color::White;
+        pixelGrid.at(30, 30) = sf::Color::White;
+        pixelGrid.at(40, 40) = sf::Color::White;
+        pixelGrid.at(50, 50) = sf::Color::White;
+
+        // pixelGrid.at(10, 10) = sf::Color::Red;
+
+        // std::cout << (char) pixelGrid.at(10, 10).r << std::endl;
+        // std::cout << (char) pixelGrid.grid[100].r << std::endl;
 
         displayApi.drawGrid(pixelGrid.grid);
     }

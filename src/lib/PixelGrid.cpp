@@ -10,10 +10,10 @@ PixelGrid::PixelGrid(uint16_t width, uint16_t height, uint16_t gridW, uint16_t g
     grid = std::vector<sf::Color>(PixelGrid::GRID_W * PixelGrid::GRID_H);
 }
 
-sf::Color PixelGrid::at(uint16_t x, uint16_t y)
+sf::Color& PixelGrid::at(uint16_t x, uint16_t y)
 {
     int factor = 1;
-    return grid.at(x * y * (factor^2));
+    return grid.at(x * GRID_W + y /* * (factor^2)*/);
 }
 
 void PixelGrid::updateFromScene(Scene &scene)
