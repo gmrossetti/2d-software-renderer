@@ -3,6 +3,7 @@
 #include <numeric>
 #include "lib/DisplayApi.h"
 #include "lib/Scene.h"
+#include "lib/PixelGrid.h"
 
 /*
 // Sets the grid cells to compose a color gradient
@@ -29,16 +30,16 @@ void fadeOut(std::vector<sf::Color> &grid)
 }
 */
 
-void updateGridFromScene(std::vector<sf::Color> &grid, Scene &scene)
-{
-    grid = std::vector<sf::Color>(DisplayApi::GRID_W * DisplayApi::GRID_H); // reset grid. TODO: optimize
-    int factor = 1;
+// void updateGridFromScene(std::vector<sf::Color> &grid, Scene &scene)
+// {
+//     grid = std::vector<sf::Color>(DisplayApi::GRID_W * DisplayApi::GRID_H); // reset grid. TODO: optimize
+//     int factor = 1;
 
-    for (Vertex vertex : scene.vertices)
-    {
-        grid.at(vertex.x * vertex.y * (factor^2)) = sf::Color::White;
-    }
-}
+//     for (Vertex vertex : scene.vertices)
+//     {
+//         grid.at(vertex.x * vertex.y * (factor^2)) = sf::Color::White;
+//     }
+// }
 
 void updateScene(Scene &scene)
 {
@@ -55,7 +56,9 @@ int main() {
 
     scene.init();
 
-    std::vector<sf::Color> grid(DisplayApi::GRID_W * DisplayApi::GRID_H);
+    // std::vector<sf::Color> grid(DisplayApi::GRID_W * DisplayApi::GRID_H);
+
+    PixelGrid pixelGrid(800, 800, 100, 100);
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -70,9 +73,11 @@ int main() {
 
         updateScene(scene);
 
-        updateGridFromScene(grid, scene);
+        pixelGrid.updateFromScene(scene);
 
-        displayApi.drawGrid(grid);
+        // updateGridFromScene(grid, scene);
+
+        displayApi.drawGrid(pixelGrid.grid);
     }
 
     return 0;
