@@ -45,7 +45,7 @@ int main() {
 
     scene.init();
 
-    // PixelGrid pixelGrid(100, 100, 100, 100);
+    PixelGrid pixelGrid(100, 100, 100, 100);
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -62,29 +62,12 @@ int main() {
 
         // pixelGrid.updateFromScene(scene);
 
-        // pixelGrid.at(0, 0) = sf::Color::Red;
-        // pixelGrid.at(0, 1) = sf::Color::Blue;
-        // pixelGrid.at(0, 2) = sf::Color::Green;
-        // pixelGrid.at(1, 0) = sf::Color::Red;
-        // pixelGrid.at(2, 0) = sf::Color::Blue;
-        // pixelGrid.at(3, 0) = sf::Color::Green;
-        // pixelGrid.at(10, 10) = sf::Color::White;
-        // pixelGrid.at(11, 10) = sf::Color::White;
-        // pixelGrid.at(12, 10) = sf::Color::White;
-        // pixelGrid.at(13, 10) = sf::Color::White;
-        // pixelGrid.at(20, 20) = sf::Color::White;
-        
         pixelGrid.at(0, 0) = sf::Color::White;
         pixelGrid.at(10, 10) = sf::Color::White;
         pixelGrid.at(20, 20) = sf::Color::White;
         pixelGrid.at(30, 30) = sf::Color::White;
         pixelGrid.at(40, 40) = sf::Color::White;
         pixelGrid.at(50, 50) = sf::Color::White;
-
-        // pixelGrid.at(10, 10) = sf::Color::Red;
-
-        // std::cout << (char) pixelGrid.at(10, 10).r << std::endl;
-        // std::cout << (char) pixelGrid.grid[100].r << std::endl;
 
         displayApi.drawGrid(pixelGrid.grid);
     }
