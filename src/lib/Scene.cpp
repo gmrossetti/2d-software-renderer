@@ -12,9 +12,5 @@
 
 void Scene::init()
 {
-    Vertex v1;
-    v1.x = 1;
-    v1.y = 1;
     
-    vertices.push_back(v1);
 }

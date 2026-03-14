@@ -17,4 +17,6 @@ public:
     
     float sign(Point, Point, Point);
     bool contains(Point);
+
+    static Tris *factory();
 };

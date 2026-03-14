@@ -19,10 +19,22 @@ sf::Color& PixelGrid::at(uint16_t x, uint16_t y)
 void PixelGrid::updateFromScene(Scene &scene)
 {
     grid = std::vector<sf::Color>(GRID_W * GRID_H); // reset grid. TODO: optimize
-    int factor = 1;
+    // int factor = 1;
 
-    for (Vertex vertex : scene.vertices)
+    for (Tris tris : scene.tris)
     {
-        grid.at(vertex.x * vertex.y * (factor^2)) = sf::Color::White;
+        for (int x = 0; x < GRID_W; x++)
+        {
+            for (int y = 0; y < GRID_H; y++)
+            {
+                Point point;
+                point.x = x;
+                point.y = y;
+    
+                if (tris.contains(point)){
+                    PixelGrid::at(x, y) = sf::Color::White;
+                }
+            }
+        }
     }
 }

@@ -26,3 +26,20 @@ bool Tris::contains(Point pt)
 
     return !(has_neg && has_pos);
 }
+
+Tris *Tris::factory()
+{
+    Point v1;
+    v1.x = 0;
+    v1.y = 0;
+
+    Point v2;
+    v1.x = 1;
+    v1.y = 0;
+
+    Point v3;
+    v1.x = 0;
+    v1.y = 1;
+
+    return new Tris(v1, v2, v3);
+}

@@ -4,6 +4,7 @@
 #include "lib/DisplayApi.h"
 #include "lib/Scene.h"
 #include "lib/PixelGrid.h"
+#include "lib/Tris.h"
 
 /*
 // Sets the grid cells to compose a color gradient
@@ -32,10 +33,35 @@ void fadeOut(std::vector<sf::Color> &grid)
 
 void updateScene(Scene &scene)
 {
-    auto v1 = &scene.vertices.front();
+    Point v1;
+    v1.x = 0;
+    v1.y = 0;
 
-    v1->x += 1; 
-    v1->y += 1; 
+    Point v2;
+    v1.x = 10;
+    v1.y = 0;
+
+    Point v3;
+    v1.x = 0;
+    v1.y = 10;
+
+    Tris tris(v1, v2, v3);
+
+    scene.tris.push_back(tris);
+}
+
+void testTrisClass()
+{
+    auto tris = Tris::factory();
+
+    Point a;
+    a.x = 1;
+    a.y = 1;
+
+    bool containsPoint = tris->contains(a);
+
+    std::cout << "containsPoint: ";
+    std::cout << containsPoint << std::endl;
 }
 
 int main() {
@@ -46,6 +72,8 @@ int main() {
     scene.init();
 
     PixelGrid pixelGrid(100, 100, 100, 100);
+
+    testTrisClass();
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -60,14 +88,7 @@ int main() {
 
         updateScene(scene);
 
-        // pixelGrid.updateFromScene(scene);
-
-        pixelGrid.at(0, 0) = sf::Color::White;
-        pixelGrid.at(10, 10) = sf::Color::White;
-        pixelGrid.at(20, 20) = sf::Color::White;
-        pixelGrid.at(30, 30) = sf::Color::White;
-        pixelGrid.at(40, 40) = sf::Color::White;
-        pixelGrid.at(50, 50) = sf::Color::White;
+        pixelGrid.updateFromScene(scene);
 
         displayApi.drawGrid(pixelGrid.grid);
     }
