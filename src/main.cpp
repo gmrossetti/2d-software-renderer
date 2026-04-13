@@ -5,6 +5,7 @@
 #include "lib/Scene.h"
 #include "lib/PixelGrid.h"
 #include "lib/Tris.h"
+#include "lib/common.h"
 
 /*
 // Sets the grid cells to compose a color gradient
@@ -31,38 +32,39 @@ void fadeOut(std::vector<sf::Color> &grid)
 }
 */
 
-void updateScene(Scene &scene)
+void updateScene(Scene &scene, Point playerPosition)
 {
     Point v1;
-    v1.x = 0;
-    v1.y = 0;
+    v1.x = 0 + playerPosition.x;
+    v1.y = 0 + playerPosition.y;
 
     Point v2;
-    v1.x = 10;
-    v1.y = 0;
+    v1.x = 10 + playerPosition.x;
+    v1.y = 0 + playerPosition.y;
 
     Point v3;
-    v1.x = 0;
-    v1.y = 10;
+    v1.x = 0 + playerPosition.x;
+    v1.y = 10 + playerPosition.y;
 
     Tris tris(v1, v2, v3);
 
     scene.tris.push_back(tris);
 }
 
-void testTrisClass()
-{
-    auto tris = Tris::factory();
+// void testTrisClass()
+// {
+//     auto tris = Tris::factory();
 
-    Point a;
-    a.x = 1;
-    a.y = 1;
+//     Point a;
+//     a.x = 1;
+//     a.y = 1;
 
-    bool containsPoint = tris->contains(a);
+//     bool containsPoint = tris->contains(a);
 
-    std::cout << "containsPoint: ";
-    std::cout << containsPoint << std::endl;
-}
+//     std::cout << "containsPoint: ";
+//     std::cout << containsPoint << std::endl;
+// }
+
 
 int main() {
     DisplayApi displayApi = DisplayApi();
@@ -73,7 +75,9 @@ int main() {
 
     PixelGrid pixelGrid(100, 100, 100, 100);
 
-    testTrisClass();
+    Point playerPosition;
+    playerPosition.x = 0;
+    playerPosition.y = 0;
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -84,9 +88,30 @@ int main() {
         while (displayApi.window.pollEvent(event))
         {
             if (event.type == sf::Event::Closed) displayApi.window.close();
+
+            if (event.type == sf::Event::KeyPressed) {
+                if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+                {
+                    playerPosition.x--;
+                }
+                else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+                {
+                    playerPosition.x++;
+                }
+                else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+                {
+                    playerPosition.y--;
+                }
+                else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+                {
+                    playerPosition.y++;
+                }
+            }
         }
 
-        updateScene(scene);
+        
+
+        updateScene(scene, playerPosition);
 
         pixelGrid.updateFromScene(scene);
 
