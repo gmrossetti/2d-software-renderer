@@ -48,6 +48,8 @@ void updateScene(Scene &scene, Point playerPosition)
 
     Tris tris(v1, v2, v3);
 
+    scene.tris.clear();
+
     scene.tris.push_back(tris);
 }
 
@@ -65,13 +67,32 @@ void updateScene(Scene &scene, Point playerPosition)
 //     std::cout << containsPoint << std::endl;
 // }
 
+void handleUserInput(Point &playerPos)
+{
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+    {
+        playerPos.x--;
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+    {
+        playerPos.x++;
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+    {
+        playerPos.y--;
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+    {
+        playerPos.y++;
+    }
+}
 
 int main() {
     DisplayApi displayApi = DisplayApi();
 
     Scene scene = Scene();
 
-    scene.init();
+    // scene.init();
 
     PixelGrid pixelGrid(100, 100, 100, 100);
 
@@ -88,34 +109,15 @@ int main() {
         while (displayApi.window.pollEvent(event))
         {
             if (event.type == sf::Event::Closed) displayApi.window.close();
-
-            if (event.type == sf::Event::KeyPressed) {
-                if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-                {
-                    playerPosition.x--;
-                }
-                else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-                {
-                    playerPosition.x++;
-                }
-                else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
-                {
-                    playerPosition.y--;
-                }
-                else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-                {
-                    playerPosition.y++;
-                }
-            }
         }
 
-        
-
         updateScene(scene, playerPosition);
-
+        
         pixelGrid.updateFromScene(scene);
-
+        
         displayApi.drawGrid(pixelGrid.grid);
+        
+        handleUserInput(playerPosition);
     }
 
     return 0;
