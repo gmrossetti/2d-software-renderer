@@ -39,12 +39,12 @@ void updateScene(Scene &scene, Point playerPosition)
     v1.y = 0 + playerPosition.y;
 
     Point v2;
-    v1.x = 10 + playerPosition.x;
-    v1.y = 0 + playerPosition.y;
+    v2.x = 10 + playerPosition.x;
+    v2.y = 0 + playerPosition.y;
 
     Point v3;
-    v1.x = 0 + playerPosition.x;
-    v1.y = 10 + playerPosition.y;
+    v3.x = 0 + playerPosition.x;
+    v3.y = 10 + playerPosition.y;
 
     Tris tris(v1, v2, v3);
 
