@@ -1,6 +1,7 @@
 #pragma once
 
 #include "common.h"
+#include <vector>
 
 class Tris 
 {
@@ -16,4 +17,6 @@ public:
     bool contains(Point);
 
     static Tris *factory();
+
+    static std::vector<Tris> *getTrisFromPointList(std::vector<Point>&);
 };

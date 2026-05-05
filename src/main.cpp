@@ -46,26 +46,19 @@ void updateScene(Scene &scene, Point playerPosition)
     v3.x = 0 + playerPosition.x;
     v3.y = 10 + playerPosition.y;
 
-    Tris tris(v1, v2, v3);
+    // Tris tris(v1, v2, v3);
 
-    scene.tris.clear();
 
-    scene.tris.push_back(tris);
+    std::vector<Point> points;
+
+    points.push_back(v1);
+    points.push_back(v2);
+    points.push_back(v3);
+
+    auto vectTris = Tris::getTrisFromPointList(points);
+
+    scene.tris = Tris::getTrisFromPointList(points);
 }
-
-// void testTrisClass()
-// {
-//     auto tris = Tris::factory();
-
-//     Point a;
-//     a.x = 1;
-//     a.y = 1;
-
-//     bool containsPoint = tris->contains(a);
-
-//     std::cout << "containsPoint: ";
-//     std::cout << containsPoint << std::endl;
-// }
 
 void handleUserInput(Point &playerPos)
 {

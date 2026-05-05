@@ -43,3 +43,40 @@ Tris *Tris::factory()
 
     return new Tris(v1, v2, v3);
 }
+
+std::vector<Tris> *Tris::getTrisFromPointList(std::vector<Point> &points)
+{
+    if (points.size() < 3)
+    {
+        throw "A minimum of 3 points is required.";
+    }
+
+    std::vector<Tris> vectTris;
+
+    for (int i = 1; i < points.size(); i++)
+    {
+        Tris *tris = 0;
+
+        if (i == points.size())
+        {
+            tris = &Tris(
+                points.at(i - 1), 
+                points.at(i), 
+                points.at(0)
+            );
+        } else
+        {
+            tris = &Tris(
+                points.at(i - 1), 
+                points.at(i), 
+                points.at(i + 1)
+            );
+        }
+
+        vectTris.push_back(
+            *tris
+        );
+    }
+
+    return &vectTris;
+}
