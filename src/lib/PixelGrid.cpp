@@ -21,7 +21,7 @@ void PixelGrid::updateFromScene(Scene &scene)
     grid = std::vector<sf::Color>(GRID_W * GRID_H); // reset grid. TODO: optimize
     // int factor = 1;
 
-    for (Tris tris : scene.tris)
+    for (Tris tris : scene.getSceneTris())
     {
         for (int x = 0; x < GRID_W; x++)
         {

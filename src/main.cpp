@@ -6,6 +6,7 @@
 #include "lib/PixelGrid.h"
 #include "lib/Tris.h"
 #include "lib/common.h"
+#include "lib/PlayerActor.h"
 
 /*
 // Sets the grid cells to compose a color gradient
@@ -48,57 +49,47 @@ void updateScene(Scene &scene, Point playerPosition)
 
     Tris tris(v1, v2, v3);
 
-    scene.tris.clear();
+    Shape shape;
+    shape.tris.push_back(tris);
 
-    scene.tris.push_back(tris);
+    scene.shapes.clear();
+
+    scene.shapes.push_back(shape);
 }
 
-// void testTrisClass()
-// {
-//     auto tris = Tris::factory();
+sf::Keyboard::Key currentKey = sf::Keyboard::Key::Unknown;
 
-//     Point a;
-//     a.x = 1;
-//     a.y = 1;
-
-//     bool containsPoint = tris->contains(a);
-
-//     std::cout << "containsPoint: ";
-//     std::cout << containsPoint << std::endl;
-// }
-
-void handleUserInput(Point &playerPos)
+void handleUserInput()
 {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
-        playerPos.x--;
+        currentKey = sf::Keyboard::Key::A;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
-        playerPos.x++;
+        currentKey = sf::Keyboard::Key::D;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
     {
-        playerPos.y--;
+        currentKey = sf::Keyboard::Key::W;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
     {
-        playerPos.y++;
+        currentKey = sf::Keyboard::Key::S;
+    } else 
+    {
+        currentKey = sf::Keyboard::Key::Unknown;
     }
 }
 
 int main() {
     DisplayApi displayApi = DisplayApi();
 
-    Scene scene = Scene();
-
-    // scene.init();
+    Scene scene;
 
     PixelGrid pixelGrid(100, 100, 100, 100);
 
-    Point playerPosition;
-    playerPosition.x = 0;
-    playerPosition.y = 0;
+    PlayerActor playerActor(currentKey);
 
     // Main loop
     while (displayApi.window.isOpen())
@@ -111,13 +102,15 @@ int main() {
             if (event.type == sf::Event::Closed) displayApi.window.close();
         }
 
-        updateScene(scene, playerPosition);
+        handleUserInput();
+
+        playerActor.tick(1.f);
+
+        updateScene(scene, playerActor.position);
         
         pixelGrid.updateFromScene(scene);
         
         displayApi.drawGrid(pixelGrid.grid);
-        
-        handleUserInput(playerPosition);
     }
 
     return 0;

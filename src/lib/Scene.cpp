@@ -1,16 +1,21 @@
 #include "Scene.h"
 
-// Scene::Scene()
-// {
-//     auto renderable = new Renderable();
-//     Scene::renderables.push_back(renderable);
-// }
-
-// void Scene::drawGrid(std::vector<sf::Color> &grid)
-// {
-// }
-
 void Scene::init()
 {
     
+}
+
+std::vector<Tris> Scene::getSceneTris()
+{
+    std::vector<Tris> trisTotal;
+
+    for (auto shape : shapes)
+    {
+        for (auto tris : shape.tris)
+        {
+            trisTotal.push_back(tris);
+        }
+    }
+
+    return trisTotal;
 }
