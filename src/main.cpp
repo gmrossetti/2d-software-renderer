@@ -90,10 +90,16 @@ int main() {
     PixelGrid pixelGrid(100, 100, 100, 100);
 
     PlayerActor playerActor(currentKey);
+    // displayApi.window.setFramerateLimit(60);
+
+    sf::Clock clock; // Initialize the clock
 
     // Main loop
     while (displayApi.window.isOpen())
     {
+        const float deltaTime = clock.getElapsedTime().asSeconds();
+        clock.restart();
+
         sf::Event event;
 
         // Handle events
@@ -104,9 +110,9 @@ int main() {
 
         handleUserInput();
 
-        playerActor.tick(1.f);
+        playerActor.tick(deltaTime);
 
-        updateScene(scene, playerActor.position);
+        updateScene(scene, playerActor.getPositionPoint());
         
         pixelGrid.updateFromScene(scene);
         

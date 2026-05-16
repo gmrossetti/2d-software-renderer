@@ -9,18 +9,26 @@ void PlayerActor::tick(float dt)
 {
     if (key_ == sf::Keyboard::Key::A)
     {
-        position.x--;
+        pos_x_ -= speed_ * dt;
     }
     else if (key_ == sf::Keyboard::Key::D)
     {
-        position.x++;
+        pos_x_ += speed_ * dt;
     }
     else if (key_ == sf::Keyboard::Key::W)
     {
-        position.y--;
+        pos_y_ -= speed_ * dt;
     }
     else if (key_ == sf::Keyboard::Key::S)
     {
-        position.y++;
+        pos_y_ += speed_ * dt;
     }
+}
+
+Point PlayerActor::getPositionPoint()
+{
+    return {
+        static_cast<int>(std::round(pos_x_)),
+        static_cast<int>(std::round(pos_y_)),
+    };
 }
