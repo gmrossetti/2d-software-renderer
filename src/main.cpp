@@ -7,6 +7,7 @@
 #include "lib/Tris.h"
 #include "lib/common.h"
 #include "lib/PlayerActor.h"
+#include "core/InputHandler.h"
 
 void updateScene(Scene &scene, Point playerPosition)
 {
@@ -32,31 +33,6 @@ void updateScene(Scene &scene, Point playerPosition)
     scene.shapes.push_back(shape);
 }
 
-sf::Keyboard::Key currentKey = sf::Keyboard::Key::Unknown;
-
-void handleUserInput()
-{
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-    {
-        currentKey = sf::Keyboard::Key::A;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-    {
-        currentKey = sf::Keyboard::Key::D;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
-    {
-        currentKey = sf::Keyboard::Key::W;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-    {
-        currentKey = sf::Keyboard::Key::S;
-    } else 
-    {
-        currentKey = sf::Keyboard::Key::Unknown;
-    }
-}
-
 int main() {
     DisplayApi displayApi = DisplayApi();
 
@@ -64,7 +40,9 @@ int main() {
 
     PixelGrid pixelGrid(100, 100, 100, 100);
 
-    PlayerActor playerActor(currentKey);
+    InputHandler input_handler;
+
+    PlayerActor playerActor(input_handler);
     // displayApi.window.setFramerateLimit(60);
 
     sf::Clock clock; // Initialize the clock
@@ -83,7 +61,7 @@ int main() {
             if (event.type == sf::Event::Closed) displayApi.window.close();
         }
 
-        handleUserInput();
+        input_handler.pool();
 
         playerActor.tick(deltaTime);
 

@@ -7,19 +7,19 @@ void PlayerActor::beginPlay()
 
 void PlayerActor::tick(float dt)
 {
-    if (key_ == sf::Keyboard::Key::A)
+    if (input_handler_.key == sf::Keyboard::Key::A)
     {
         pos_x_ -= speed_ * dt;
     }
-    else if (key_ == sf::Keyboard::Key::D)
+    else if (input_handler_.key == sf::Keyboard::Key::D)
     {
         pos_x_ += speed_ * dt;
     }
-    else if (key_ == sf::Keyboard::Key::W)
+    else if (input_handler_.key == sf::Keyboard::Key::W)
     {
         pos_y_ -= speed_ * dt;
     }
-    else if (key_ == sf::Keyboard::Key::S)
+    else if (input_handler_.key == sf::Keyboard::Key::S)
     {
         pos_y_ += speed_ * dt;
     }
