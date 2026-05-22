@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../lib/common.h"
+#include <vector>
 #include "../lib/DisplayApi.h"
 
 class InputHandler 

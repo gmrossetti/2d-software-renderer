@@ -7,7 +7,7 @@
 #include "lib/Tris.h"
 #include "lib/common.h"
 #include "lib/PlayerActor.h"
-#include "core/InputHandler.h"
+#include "input/InputHandler.h"
 
 void updateScene(Scene &scene, Point playerPosition)
 {
