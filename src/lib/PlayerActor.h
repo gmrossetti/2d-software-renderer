@@ -15,6 +15,8 @@ private:
     float pos_x_ = 0;
     float pos_y_ = 0;
 
+    bool is_action_active(InputHandler::Action) const;
+
 public:
     PlayerActor(InputHandler &input_handler)
     : input_handler_(input_handler)

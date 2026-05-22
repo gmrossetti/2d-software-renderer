@@ -1,24 +1,34 @@
 #include "InputHandler.h"
 
+InputHandler::InputHandler()
+{
+    key_binding_.fill(Action::NONE);
+
+    key_binding_.at(sf::Keyboard::Key::W) = Action::MOVE_FOREWARD;
+    key_binding_.at(sf::Keyboard::Key::A) = Action::MOVE_LEFTWARD;
+    key_binding_.at(sf::Keyboard::Key::S) = Action::MOVE_BACKWARD;
+    key_binding_.at(sf::Keyboard::Key::D) = Action::MOVE_RIGHTWARD;
+
+    key_bound_.push_back(sf::Keyboard::Key::W);
+    key_bound_.push_back(sf::Keyboard::Key::A);
+    key_bound_.push_back(sf::Keyboard::Key::S);
+    key_bound_.push_back(sf::Keyboard::Key::D);
+
+    action_status_.fill(ActionStatus::INACTIVE);
+}
+
 void InputHandler::pool()
 {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+    for (sf::Keyboard::Key key : key_bound_)
     {
-        key = sf::Keyboard::Key::A;
+        Action action = key_binding_.at(key);
+
+        action_status_.at(action) = sf::Keyboard::isKeyPressed(key) 
+            ? ActionStatus::ACTIVE
+            : ActionStatus::INACTIVE;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-    {
-        key = sf::Keyboard::Key::D;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
-    {
-        key = sf::Keyboard::Key::W;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-    {
-        key = sf::Keyboard::Key::S;
-    } else 
-    {
-        key = sf::Keyboard::Key::Unknown;
-    }
+}
+
+const InputHandler::ActionStatus InputHandler::lookup_action_status(Action action) const {
+    return action_status_.at(action);
 }

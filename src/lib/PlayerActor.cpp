@@ -7,22 +7,21 @@ void PlayerActor::beginPlay()
 
 void PlayerActor::tick(float dt)
 {
-    if (input_handler_.key == sf::Keyboard::Key::A)
-    {
-        pos_x_ -= speed_ * dt;
-    }
-    else if (input_handler_.key == sf::Keyboard::Key::D)
-    {
-        pos_x_ += speed_ * dt;
-    }
-    else if (input_handler_.key == sf::Keyboard::Key::W)
-    {
-        pos_y_ -= speed_ * dt;
-    }
-    else if (input_handler_.key == sf::Keyboard::Key::S)
-    {
-        pos_y_ += speed_ * dt;
-    }
+    const int step_x =
+        int(is_action_active(InputHandler::Action::MOVE_RIGHTWARD)) -
+        int(is_action_active(InputHandler::Action::MOVE_LEFTWARD));
+
+    const int step_y =
+        int(is_action_active(InputHandler::Action::MOVE_BACKWARD)) -
+        int(is_action_active(InputHandler::Action::MOVE_FOREWARD));
+
+    pos_x_ += step_x * speed_ * dt;
+    pos_y_ += step_y * speed_ * dt;
+}
+
+bool PlayerActor::is_action_active(InputHandler::Action action) const
+{
+    return input_handler_.lookup_action_status(action) == InputHandler::ActionStatus::ACTIVE;
 }
 
 Point PlayerActor::getPositionPoint()
