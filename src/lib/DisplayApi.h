@@ -8,16 +8,19 @@ private:
     sf::Texture texture;
     sf::Sprite sprite;
 public:
-    static const int WIDTH = 800;
-    static const int HEIGHT = 800;
-    static const int GRID_W = 100;
-    static const int GRID_H = 100;
+    /* window dimensions */
+    uint16_t WIDTH;
+    uint16_t HEIGHT;
 
-    DisplayApi();
+    /* rendering dimensions */
+    uint16_t GRID_W;
+    uint16_t GRID_H;
 
-    inline static sf::VideoMode videoMode{WIDTH, HEIGHT};
-    inline static sf::RenderWindow window{videoMode, "Color Grid"};
+    sf::VideoMode videoMode;
+    sf::RenderWindow window;
     
+    DisplayApi(uint16_t, uint16_t, uint16_t, uint16_t);
+
     void drawGrid(std::vector<sf::Color>&);
     sf::Image gridToImage(std::vector<sf::Color>&);
 };

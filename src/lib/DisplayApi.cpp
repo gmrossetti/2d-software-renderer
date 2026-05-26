@@ -1,7 +1,19 @@
 #include "DisplayApi.h"
 
-DisplayApi::DisplayApi()
+DisplayApi::DisplayApi(
+    uint16_t width,
+    uint16_t height,
+    uint16_t gridW,
+    uint16_t gridH
+)
+    : videoMode(width, height)
+    , window(videoMode, "Color Grid")
 {
+    WIDTH = width;
+    HEIGHT = height;
+    GRID_W = gridW;
+    GRID_H = gridH;
+
     DisplayApi::texture = sf::Texture();
     texture.create(GRID_W, GRID_H);
 

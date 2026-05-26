@@ -1,7 +1,8 @@
 #include "Application.h"
 
 Application::Application()
-    :   pixelGrid(100, 100, 100, 100)
+    :   displayApi(gridW, gridH, width, height)
+    ,   pixelGrid(width, height, width, height)
     ,   playerActor(input_handler)
 {
     // displayApi.window.setFramerateLimit(60);
