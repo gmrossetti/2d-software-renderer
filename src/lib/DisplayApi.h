@@ -9,12 +9,12 @@ private:
     sf::Sprite sprite;
 public:
     /* window dimensions */
-    uint16_t WIDTH;
-    uint16_t HEIGHT;
+    const uint16_t WIDTH;
+    const uint16_t HEIGHT;
 
     /* rendering dimensions */
-    uint16_t GRID_W;
-    uint16_t GRID_H;
+    const uint16_t GRID_W;
+    const uint16_t GRID_H;
 
     sf::VideoMode videoMode;
     sf::RenderWindow window;

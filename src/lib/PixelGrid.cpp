@@ -1,16 +1,19 @@
 #include "PixelGrid.h"
 
-PixelGrid::PixelGrid(uint16_t width, uint16_t height, uint16_t gridW, uint16_t gridH)
-{
-    PixelGrid::WIDTH = width;
-    PixelGrid::HEIGHT = height;
-    PixelGrid::GRID_W = gridW;
-    PixelGrid::GRID_H = gridH;
+PixelGrid::PixelGrid(
+    uint16_t width,
+    uint16_t height,
+    uint16_t gridW,
+    uint16_t gridH
+)
+    : WIDTH(width)
+    , HEIGHT(height)
+    , GRID_W(gridW)
+    , GRID_H(gridH)
+    , grid(std::vector<sf::Color>(PixelGrid::GRID_W * PixelGrid::GRID_H))
+{}
 
-    grid = std::vector<sf::Color>(PixelGrid::GRID_W * PixelGrid::GRID_H);
-}
-
-sf::Color& PixelGrid::at(uint16_t x, uint16_t y)
+sf::Color &PixelGrid::at(uint16_t x, uint16_t y)
 {
     int factor = 1;
     return grid.at(x * GRID_W + y /* * (factor^2)*/);
@@ -30,8 +33,9 @@ void PixelGrid::updateFromScene(Scene &scene)
                 Point point;
                 point.x = x;
                 point.y = y;
-    
-                if (tris.contains(point)){
+
+                if (tris.contains(point))
+                {
                     PixelGrid::at(x, y) = sf::Color::White;
                 }
             }
