@@ -9,24 +9,28 @@ Application::Application()
 }
 
 
-void Application::updateScene(Scene &scene, Point playerPosition)
+void Application::updateScene()
 {
-    Point v1;
-    v1.x = 0 + playerPosition.x;
-    v1.y = 0 + playerPosition.y;
-
-    Point v2;
-    v2.x = 10 + playerPosition.x;
-    v2.y = 0 + playerPosition.y;
-
-    Point v3;
-    v3.x = 0 + playerPosition.x;
-    v3.y = 10 + playerPosition.y;
-
-    Tris tris(v1, v2, v3);
-
     Shape shape;
-    shape.tris.push_back(tris);
+
+    for (auto tris : playerActor.shapeComponent.tris)
+    {
+        auto playerPosition = playerActor.getPositionPoint();
+
+        Point v1;
+        v1.x = tris.v1.x + playerPosition.x;
+        v1.y = tris.v1.y + playerPosition.y;
+
+        Point v2;
+        v2.x = tris.v2.x + playerPosition.x;
+        v2.y = tris.v2.y + playerPosition.y;
+
+        Point v3;
+        v3.x = tris.v3.x + playerPosition.x;
+        v3.y = tris.v3.y + playerPosition.y;
+
+        shape.tris.push_back(Tris(v1, v2, v3));
+    }    
 
     scene.shapes.clear();
 
@@ -52,8 +56,8 @@ void Application::loop()
         input_handler.pool();
     
         playerActor.tick(deltaTime);
-    
-        updateScene(scene, playerActor.getPositionPoint());
+
+        updateScene();
         
         pixelGrid.updateFromScene(scene);
         

@@ -1,5 +1,30 @@
 #include "PlayerActor.h"
 
+ShapeComponent PlayerActor::generateShapeComponent() {
+    Point v1;
+    v1.x = 0;
+    v1.y = 0;
+
+    Point v2;
+    v2.x = 10;
+    v2.y = 0;
+
+    Point v3;
+    v3.x = 0;
+    v3.y = 10;
+
+    Tris tris(v1, v2, v3);
+    ShapeComponent shapeComponent;
+    shapeComponent.tris.push_back(tris);
+
+    return shapeComponent;
+}
+
+PlayerActor::PlayerActor(InputHandler &input_handler)
+    : input_handler_(input_handler)
+    , AActor(generateShapeComponent())
+{}
+
 void PlayerActor::beginPlay()
 {
 

@@ -31,7 +31,7 @@ private:
 
     sf::Clock clock; // Initialize the clock
 
-    void updateScene(Scene &scene, Point playerPosition);
+    void updateScene();
 
 public:
     Application();

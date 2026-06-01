@@ -5,7 +5,7 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
 
-class PlayerActor : AActor 
+class PlayerActor : public AActor 
 {
 private:
     InputHandler &input_handler_;
@@ -17,10 +17,10 @@ private:
 
     bool is_action_active(InputHandler::Action) const;
 
+    ShapeComponent generateShapeComponent();
+
 public:
-    PlayerActor(InputHandler &input_handler)
-    : input_handler_(input_handler)
-    {}
+    PlayerActor(InputHandler &input_handler);
 
     void beginPlay() override;
 
