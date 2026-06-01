@@ -1,21 +1,21 @@
 #include "PlayerActor.h"
 
 ShapeComponent PlayerActor::generateShapeComponent() {
-    Point v1;
-    v1.x = 0;
-    v1.y = 0;
+    Tris tris1(
+        Point{0, 0},
+        Point{10, 0},
+        Point{0, 10}
+    );
+    
+    Tris tris2(
+        Point{0, 0},
+        Point{-10, 0},
+        Point{0, -10}
+    );
 
-    Point v2;
-    v2.x = 10;
-    v2.y = 0;
-
-    Point v3;
-    v3.x = 0;
-    v3.y = 10;
-
-    Tris tris(v1, v2, v3);
     ShapeComponent shapeComponent;
-    shapeComponent.tris.push_back(tris);
+    shapeComponent.tris.push_back(tris1);
+    shapeComponent.tris.push_back(tris2);
 
     return shapeComponent;
 }
