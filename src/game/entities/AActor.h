@@ -1,6 +1,7 @@
 #pragma once
 
-#include "common.h"
+#include "lib/common.h"
+#include "game/components/ShapeComponent.h"
 
 class AActor 
 {
@@ -10,4 +11,6 @@ public:
     virtual void tick(float dt) = 0;
 
     virtual Point getPositionPoint() = 0;
+
+    ShapeComponent shapeComponent;
 };

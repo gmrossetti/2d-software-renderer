@@ -1,4 +1,4 @@
-#include "Application.h"
+#include "core/Application.h"
 
 Application::Application()
     :   displayApi(gridW, gridH, width, height)

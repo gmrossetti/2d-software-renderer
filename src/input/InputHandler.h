@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "../lib/DisplayApi.h"
+#include "lib/DisplayApi.h"
 
 class InputHandler 
 {

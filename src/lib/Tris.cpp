@@ -1,4 +1,4 @@
-#include "Tris.h"
+#include "lib/Tris.h"
 
 Tris::Tris(Point v1, Point v2, Point v3)
 {

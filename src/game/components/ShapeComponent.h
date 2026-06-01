@@ -1,10 +1,10 @@
 #pragma once
 
 #include <vector>
-#include "common.h"
-#include "Tris.h"
+#include "lib/common.h"
+#include "lib/Tris.h"
 
-class Shape 
+class ShapeComponent 
 {
 private:
 public:

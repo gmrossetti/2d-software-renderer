@@ -1,7 +1,7 @@
 #pragma once
 
 #include "AActor.h"
-#include "../input/InputHandler.h"
+#include "input/InputHandler.h"
 #include <SFML/Graphics.hpp>
 #include <cmath>
 

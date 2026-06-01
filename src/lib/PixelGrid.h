@@ -2,7 +2,7 @@
 
 #include <vector>
 #include <SFML/Graphics.hpp>
-#include "Scene.h"
+#include "game/entities/Scene.h"
 
 class PixelGrid 
 {

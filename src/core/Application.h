@@ -2,13 +2,14 @@
 
 #include <vector>
 #include <numeric>
-#include "../lib/DisplayApi.h"
-#include "../lib/Scene.h"
-#include "../lib/PixelGrid.h"
-#include "../lib/Tris.h"
-#include "../lib/common.h"
-#include "../lib/PlayerActor.h"
-#include "../input/InputHandler.h"
+
+#include "lib/DisplayApi.h"
+#include "game/entities/Scene.h"
+#include "lib/PixelGrid.h"
+#include "lib/Tris.h"
+#include "lib/common.h"
+#include "game/entities/PlayerActor.h"
+#include "input/InputHandler.h"
 
 class Application 
 {
