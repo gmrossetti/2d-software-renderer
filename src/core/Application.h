@@ -14,8 +14,8 @@
 class Application 
 {
 private:
-    const uint16_t width = 100;
-    const uint16_t height = 100;
+    const uint16_t width = 300;
+    const uint16_t height = 300;
     const uint16_t gridW = 800;
     const uint16_t gridH = 800;
 
