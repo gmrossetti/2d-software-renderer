@@ -7,7 +7,7 @@
 #include "game/entities/Scene.h"
 #include "lib/PixelGrid.h"
 #include "lib/Tris.h"
-#include "lib/common.h"
+#include "lib/Point.h"
 #include "game/entities/PlayerActor.h"
 #include "input/InputHandler.h"
 

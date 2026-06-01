@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "lib/common.h"
+#include "lib/Point.h"
 #include "lib/Tris.h"
 
 class Shape 
