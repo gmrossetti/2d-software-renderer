@@ -1,7 +1,6 @@
 #pragma once
 
 #include <array>
-
 #include <iostream>
 
 class Matrix3D 
@@ -10,11 +9,17 @@ public:
     static const unsigned int n_rows = 3;
     static const unsigned int n_cols = 3;
 
-    Matrix3D ()
+    Matrix3D () {}
+
+    static Matrix3D identity()
     {
-        *get(0, 0) = 1.f;
-        *get(1, 1) = 1.f;
-        *get(2, 2) = 1.f;
+        Matrix3D m;
+
+        *m.get(0, 0) = 1.f;
+        *m.get(1, 1) = 1.f;
+        *m.get(2, 2) = 1.f;
+
+        return m;
     }
 
     void print()
@@ -30,8 +35,40 @@ public:
         }
     }
 
-private:
-    std::array<float, n_rows * n_cols> m = {0.f};
+    template <std::size_t N>
+    static Matrix3D multiplication(const std::array<Matrix3D, N>& matrices)
+    {
+        auto res = Matrix3D::identity();
+
+        for (const auto &m : matrices)
+        {
+            res *= m;
+        }
+
+        return res;
+    }
+
+    Matrix3D operator*(Matrix3D& other)
+    {
+        Matrix3D res;
+
+        for (unsigned int i = 0; i < n_rows; i++)
+        {
+            for (unsigned int j = 0; j < n_cols; j++)
+            {
+                float acc = 0.f;
+
+                for (unsigned int k = 0; k < n_cols; k++)
+                {
+                    acc += *get(i, k) * *other.get(k, j);
+                }
+
+                *res.get(i, j) = acc;
+            }
+        }
+
+        return res;
+    }
 
     float *get(unsigned int row, unsigned int col)
     {
@@ -39,4 +76,7 @@ private:
 
         return &m.at((row * n_cols) + col);
     }
+
+private:
+    std::array<float, n_rows * n_cols> m = {0.f};
 };
