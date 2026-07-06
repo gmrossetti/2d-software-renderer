@@ -35,10 +35,10 @@ public:
         return acc;
     }
 
-    // Vector3D operator*(Matrix3D& other)
-    // {
-    //     return other * *this;
-    // }
+    Vector3D operator*(Matrix3D& other)
+    {
+        return other * *this;
+    }
 
     float *get(unsigned int row)
     {
