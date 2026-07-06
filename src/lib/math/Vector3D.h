@@ -35,24 +35,10 @@ public:
         return acc;
     }
 
-    Vector3D operator*(Matrix3D& other)
-    {
-        Vector3D res;
-
-        for (unsigned int i = 0; i < n_rows; i++)
-        {
-            float acc = 0.f;
-
-            for (unsigned int j = 0; j < Matrix3D::n_cols; j++)
-            {
-                acc += *other.get(i, j) * *get(j);
-            }
-
-            *res.get(i) = acc;
-        }
-
-        return res;
-    }
+    // Vector3D operator*(Matrix3D& other)
+    // {
+    //     return other * *this;
+    // }
 
     float *get(unsigned int row)
     {

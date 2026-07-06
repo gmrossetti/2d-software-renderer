@@ -3,6 +3,8 @@
 #include <array>
 #include <iostream>
 
+#include "lib/math/Vector3D.h"
+
 class Matrix3D 
 {
 public:
@@ -65,6 +67,25 @@ public:
 
                 *res.get(i, j) = acc;
             }
+        }
+
+        return res;
+    }
+    
+    Vector3D operator*(Vector3D& other)
+    {
+        Vector3D res;
+
+        for (unsigned int i = 0; i < n_rows; i++)
+        {
+            float acc = 0.f;
+
+            for (unsigned int j = 0; j < Matrix3D::n_cols; j++)
+            {
+                acc += *get(i, j) * *other.get(j);
+            }
+
+            *res.get(i) = acc;
         }
 
         return res;
