@@ -98,9 +98,9 @@ public:
         return &m.at((row * n_cols) + col);
     }
     
-    void *set(unsigned int row, unsigned int col, float value)
+    void set(unsigned int row, unsigned int col, float value)
     {
-        if (row >= n_rows || col >= n_cols) return nullptr;
+        if (row >= n_rows || col >= n_cols) return;
 
         m.at((row * n_cols) + col) = value;
     }

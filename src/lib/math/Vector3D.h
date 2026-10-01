@@ -48,9 +48,9 @@ public:
         return &v.at(row);
     }
     
-    void *set(unsigned int row, float value)
+    void set(unsigned int row, float value)
     {
-        if (row >= n_rows) return nullptr;
+        if (row >= n_rows) return;
 
         v.at(row) = value;
     }
