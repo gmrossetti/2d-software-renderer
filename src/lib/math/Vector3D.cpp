@@ -40,8 +40,8 @@ Vector3D Vector3D::operator*(Matrix3D& other)
     float x2 = *other.get(2, 0) * *get(0) + *other.get(2, 1) * *get(1) + *other.get(2, 2) * *get(2);
     
     res.set(0, x0);
-    res.set(0, x1);
-    res.set(0, x2);
+    res.set(1, x1);
+    res.set(2, x2);
 
     return res;
 }
