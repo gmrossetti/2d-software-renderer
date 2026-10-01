@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "Vector3D.h"
+#include "lib/Point.h"
 #include "lib/math/Matrix3D.h"
 
 void Vector3D::print()

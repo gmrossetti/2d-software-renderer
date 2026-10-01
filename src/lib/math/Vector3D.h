@@ -3,9 +3,8 @@
 #include <array>
 #include <iostream>
 
-#include "lib/Point.h"
-
 class Matrix3D;
+class Point;
 
 class Vector3D
 {
