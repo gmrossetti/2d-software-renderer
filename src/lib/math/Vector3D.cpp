@@ -1,5 +1,6 @@
 #include <array>
 #include <iostream>
+#include <cmath>
 
 #include "Vector3D.h"
 #include "lib/math/Matrix3D.h"
@@ -60,11 +61,11 @@ void Vector3D::set(unsigned int row, float value)
     v.at(row) = value;
 }
 
-// Point Vector3D::toPoint()
-// {
-//     return Point 
-//     {
-//         (int) *get(0) / *get(2),
-//         (int) *get(1) / *get(2)
-//     };
-// }
+Point Vector3D::toPoint()
+{
+    return Point 
+    {
+        std::lround(*get(0) / *get(2)),
+        std::lround(*get(1) / *get(2))
+    };
+}

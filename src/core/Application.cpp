@@ -17,19 +17,30 @@ void Application::updateScene()
     {
         auto playerPosition = playerActor.getPositionPoint();
 
-        Point v1;
-        v1.x = tris.v1.x + playerPosition.x;
-        v1.y = tris.v1.y + playerPosition.y;
+        Vector3D v1;
+        v1.set(0, tris.v1.x);
+        v1.set(1, tris.v1.y);
+        v1.set(2, 1);
 
-        Point v2;
-        v2.x = tris.v2.x + playerPosition.x;
-        v2.y = tris.v2.y + playerPosition.y;
+        Vector3D v2;
+        v2.set(0, tris.v2.x);
+        v2.set(1, tris.v2.y);
+        v2.set(2, 1);
 
-        Point v3;
-        v3.x = tris.v3.x + playerPosition.x;
-        v3.y = tris.v3.y + playerPosition.y;
+        Vector3D v3;
+        v3.set(0, tris.v3.x);
+        v3.set(1, tris.v3.y);
+        v3.set(2, 1);
 
-        shape.tris.push_back(Tris(v1, v2, v3));
+        Matrix3D m1 = Matrix3D::identity();
+        m1.set(0, 2, playerPosition.x);
+        m1.set(1, 2, playerPosition.y);
+
+        v1 = v1 * m1;
+        v2 = v2 * m1;
+        v3 = v3 * m1;
+
+        shape.tris.push_back(Tris(v1.toPoint(), v2.toPoint(), v3.toPoint()));
     }    
 
     scene.shapes.clear();
