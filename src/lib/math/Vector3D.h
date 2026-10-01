@@ -4,6 +4,7 @@
 #include <iostream>
 
 #include "lib/math/Matrix3D.h"
+#include "lib/Point.h"
 
 class Vector3D
 {
@@ -45,6 +46,22 @@ public:
         if (row >= n_rows) return nullptr;
 
         return &v.at(row);
+    }
+    
+    void *set(unsigned int row, float value)
+    {
+        if (row >= n_rows) return nullptr;
+
+        v.at(row) = value;
+    }
+
+    Point toPoint()
+    {
+        return Point 
+        {
+            (int) *get(0) / *get(2),
+            (int) *get(1) / *get(2)
+        };
     }
 
 private:

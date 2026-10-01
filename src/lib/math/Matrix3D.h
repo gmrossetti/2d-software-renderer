@@ -97,6 +97,13 @@ public:
 
         return &m.at((row * n_cols) + col);
     }
+    
+    void *set(unsigned int row, unsigned int col, float value)
+    {
+        if (row >= n_rows || col >= n_cols) return nullptr;
+
+        m.at((row * n_cols) + col) = value;
+    }
 
 private:
     std::array<float, n_rows * n_cols> m = {0.f};
