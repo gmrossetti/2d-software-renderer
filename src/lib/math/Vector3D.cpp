@@ -29,11 +29,6 @@ float Vector3D::operator*(Vector3D& other)
     return acc;
 }
 
-// Vector3D Vector3D::operator*(Matrix3D& other)
-// {
-//     return other * *this;
-// }
-
 Vector3D Vector3D::operator*(Matrix3D& other)
 {
     Vector3D res;
