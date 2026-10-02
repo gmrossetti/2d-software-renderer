@@ -21,7 +21,17 @@ void Application::updateScene()
         Vector3D v2 = tris.v2.toVector3D();
         Vector3D v3 = tris.v3.toVector3D();
 
+        // SCALING
         Matrix3D m1 = Matrix3D::identity();
+        m1.set(0, 0, playerActor.getSize());
+        m1.set(1, 1, playerActor.getSize());
+
+        v1 = v1 * m1;
+        v2 = v2 * m1;
+        v3 = v3 * m1;
+
+        // TRANSLATING
+        m1 = Matrix3D::identity();
         m1.set(0, 2, playerPosition.x);
         m1.set(1, 2, playerPosition.y);
 

@@ -16,5 +16,7 @@ public:
 
     virtual Point getPositionPoint() = 0;
 
+    virtual float getSize() = 0;
+
     ShapeComponent shapeComponent;
 };

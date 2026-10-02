@@ -14,6 +14,8 @@ public:
         MOVE_BACKWARD,
         MOVE_LEFTWARD,
         MOVE_RIGHTWARD,
+        GROW,
+        SHRINK
     };
     
     enum ActionStatus
