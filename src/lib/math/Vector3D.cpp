@@ -66,7 +66,7 @@ Point Vector3D::toPoint()
 {
     return Point 
     {
-        std::lround(*get(0) / *get(2)),
-        std::lround(*get(1) / *get(2))
+        static_cast<int>(*get(0) / *get(2)),
+        static_cast<int>(*get(1) / *get(2)),
     };
 }
