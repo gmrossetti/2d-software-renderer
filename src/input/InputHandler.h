@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <array>
 #include "lib/DisplayApi.h"
 
 class InputHandler 
@@ -13,6 +14,10 @@ public:
         MOVE_BACKWARD,
         MOVE_LEFTWARD,
         MOVE_RIGHTWARD,
+        GROW,
+        SHRINK,
+        ROTATE_CW,
+        ROTATE_ACW
     };
     
     enum ActionStatus

@@ -10,6 +10,8 @@
 #include "lib/Point.h"
 #include "game/entities/PlayerActor.h"
 #include "input/InputHandler.h"
+#include "lib/math/Vector3D.h"
+#include "lib/math/Matrix3D.h"
 
 class Application 
 {

@@ -40,8 +40,20 @@ void PlayerActor::tick(float dt)
         int(is_action_active(InputHandler::Action::MOVE_BACKWARD)) -
         int(is_action_active(InputHandler::Action::MOVE_FOREWARD));
 
+    const int step_size =
+        int(is_action_active(InputHandler::Action::GROW)) -
+        int(is_action_active(InputHandler::Action::SHRINK));
+
+    const int step_rotation =
+        int(is_action_active(InputHandler::Action::ROTATE_CW)) -
+        int(is_action_active(InputHandler::Action::ROTATE_ACW));
+
     pos_x_ += step_x * speed_ * dt;
     pos_y_ += step_y * speed_ * dt;
+
+    size_ += step_size * 1 * dt;
+
+    rotation_ += step_rotation * 1 * dt;
 }
 
 bool PlayerActor::is_action_active(InputHandler::Action action) const
@@ -55,4 +67,14 @@ Point PlayerActor::getPositionPoint()
         static_cast<int>(std::round(pos_x_)),
         static_cast<int>(std::round(pos_y_)),
     };
+}
+
+float PlayerActor::getSize()
+{
+    return size_;
+}
+
+float PlayerActor::getRotation()
+{
+    return rotation_;
 }

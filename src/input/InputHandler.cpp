@@ -9,10 +9,22 @@ InputHandler::InputHandler()
     key_binding_.at(sf::Keyboard::Key::S) = Action::MOVE_BACKWARD;
     key_binding_.at(sf::Keyboard::Key::D) = Action::MOVE_RIGHTWARD;
 
+    key_binding_.at(sf::Keyboard::Key::G) = Action::GROW;
+    key_binding_.at(sf::Keyboard::Key::H) = Action::SHRINK;
+
+    key_binding_.at(sf::Keyboard::Key::F) = Action::ROTATE_CW;
+    key_binding_.at(sf::Keyboard::Key::E) = Action::ROTATE_ACW;
+
     key_bound_.push_back(sf::Keyboard::Key::W);
     key_bound_.push_back(sf::Keyboard::Key::A);
     key_bound_.push_back(sf::Keyboard::Key::S);
     key_bound_.push_back(sf::Keyboard::Key::D);
+
+    key_bound_.push_back(sf::Keyboard::Key::G);
+    key_bound_.push_back(sf::Keyboard::Key::H);
+
+    key_bound_.push_back(sf::Keyboard::Key::F);
+    key_bound_.push_back(sf::Keyboard::Key::E);
 
     action_status_.fill(ActionStatus::INACTIVE);
 }

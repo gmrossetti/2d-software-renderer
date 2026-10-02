@@ -1,5 +1,7 @@
 #include "core/Application.h"
 
+#include <cmath>
+
 Application::Application()
     :   displayApi(gridW, gridH, width, height)
     ,   pixelGrid(width, height, width, height)
@@ -17,19 +19,42 @@ void Application::updateScene()
     {
         auto playerPosition = playerActor.getPositionPoint();
 
-        Point v1;
-        v1.x = tris.v1.x + playerPosition.x;
-        v1.y = tris.v1.y + playerPosition.y;
+        Vector3D v1 = tris.v1.toVector3D();
+        Vector3D v2 = tris.v2.toVector3D();
+        Vector3D v3 = tris.v3.toVector3D();
 
-        Point v2;
-        v2.x = tris.v2.x + playerPosition.x;
-        v2.y = tris.v2.y + playerPosition.y;
+        // SCALING
+        Matrix3D m1 = Matrix3D::identity();
+        m1.set(0, 0, playerActor.getSize());
+        m1.set(1, 1, playerActor.getSize());
 
-        Point v3;
-        v3.x = tris.v3.x + playerPosition.x;
-        v3.y = tris.v3.y + playerPosition.y;
+        v1 = v1 * m1;
+        v2 = v2 * m1;
+        v3 = v3 * m1;
 
-        shape.tris.push_back(Tris(v1, v2, v3));
+        // ROTATING
+        const float angle = playerActor.getRotation();
+        
+        m1 = Matrix3D::identity();
+        m1.set(0, 0, cos(angle));
+        m1.set(0, 1, -sin(angle));
+        m1.set(1, 0, sin(angle));
+        m1.set(1, 1, cos(angle));
+        
+        v1 = v1 * m1;
+        v2 = v2 * m1;
+        v3 = v3 * m1;
+
+        // TRANSLATING
+        m1 = Matrix3D::identity();
+        m1.set(0, 2, playerPosition.x);
+        m1.set(1, 2, playerPosition.y);
+
+        v1 = v1 * m1;
+        v2 = v2 * m1;
+        v3 = v3 * m1;
+
+        shape.tris.push_back(Tris(v1.toPoint(), v2.toPoint(), v3.toPoint()));
     }    
 
     scene.shapes.clear();
