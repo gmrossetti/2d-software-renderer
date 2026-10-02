@@ -1,5 +1,7 @@
 #include "core/Application.h"
 
+#include <cmath>
+
 Application::Application()
     :   displayApi(gridW, gridH, width, height)
     ,   pixelGrid(width, height, width, height)
@@ -26,6 +28,19 @@ void Application::updateScene()
         m1.set(0, 0, playerActor.getSize());
         m1.set(1, 1, playerActor.getSize());
 
+        v1 = v1 * m1;
+        v2 = v2 * m1;
+        v3 = v3 * m1;
+
+        // ROTATING
+        const float angle = playerActor.getRotation();
+        
+        m1 = Matrix3D::identity();
+        m1.set(0, 0, cos(angle));
+        m1.set(0, 1, -sin(angle));
+        m1.set(1, 0, sin(angle));
+        m1.set(1, 1, cos(angle));
+        
         v1 = v1 * m1;
         v2 = v2 * m1;
         v3 = v3 * m1;

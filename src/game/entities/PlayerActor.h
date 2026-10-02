@@ -17,6 +17,8 @@ private:
 
     float size_ = 1;
 
+    float rotation_ = 0;
+
     bool is_action_active(InputHandler::Action) const;
 
     ShapeComponent generateShapeComponent();
@@ -31,4 +33,6 @@ public:
     Point getPositionPoint() override;
 
     float getSize() override;
+
+    float getRotation() override;
 };

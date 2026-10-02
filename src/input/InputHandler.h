@@ -15,7 +15,9 @@ public:
         MOVE_LEFTWARD,
         MOVE_RIGHTWARD,
         GROW,
-        SHRINK
+        SHRINK,
+        ROTATE_CW,
+        ROTATE_ACW
     };
     
     enum ActionStatus
